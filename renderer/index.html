@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self' ws: wss:">
+  <title>番茄钟 - Pomodoro Timer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <h1 class="title">🍅 番茄钟</h1>
+    </div>
+
+    <!-- Mode Tabs -->
+    <div class="mode-tabs">
+      <button class="mode-tab active" data-mode="work">工作</button>
+      <button class="mode-tab" data-mode="shortBreak">短休</button>
+      <button class="mode-tab" data-mode="longBreak">长休</button>
+    </div>
+
+    <!-- Timer Circle -->
+    <div class="timer-container">
+      <svg class="progress-ring" viewBox="0 0 200 200">
+        <circle class="progress-ring-bg" cx="100" cy="100" r="90" />
+        <circle class="progress-ring-fill" cx="100" cy="100" r="90" />
+      </svg>
+      <div class="timer-display">
+        <span class="time-text" id="timeDisplay">25:00</span>
+        <span class="mode-label" id="modeLabel">准备工作</span>
+      </div>
+    </div>
+
+    <!-- Session Counter -->
+    <div class="session-counter">
+      <span class="session-dot" id="sessionDot1">●</span>
+      <span class="session-dot" id="sessionDot2">●</span>
+      <span class="session-dot" id="sessionDot3">●</span>
+      <span class="session-dot" id="sessionDot4">●</span>
+      <span class="session-label">第 <span id="sessionCount">0</span> 轮</span>
+    </div>
+
+    <!-- Controls -->
+    <div class="controls">
+      <button class="btn btn-primary" id="btnStart">
+        <span class="btn-icon">▶</span>
+        <span class="btn-text">开始</span>
+      </button>
+      <button class="btn btn-secondary" id="btnReset">
+        <span class="btn-icon">↺</span>
+        <span class="btn-text">重置</span>
+      </button>
+    </div>
+
+    <!-- Bottom Bar -->
+    <div class="bottom-bar">
+      <label class="toggle-label">
+        <input type="checkbox" id="toggleAlwaysOnTop">
+        <span class="toggle-slider"></span>
+        <span class="toggle-text">置顶</span>
+      </label>
+    </div>
+  </div>
+
+  <!-- Hidden audio element for notification sound -->
+  <audio id="notificationSound" preload="auto"></audio>
+
+  <script src="timer.js"></script>
+</body>
+</html>
